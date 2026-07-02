@@ -6,8 +6,11 @@ import cv2
 import numpy as np
 
 
-def resize_image(image: np.ndarray, target_size: Tuple[int, int] = (512, 512)) -> np.ndarray:
-    """Resize an image while preserving aspect ratio as much as practical."""
+def resize_image(image: np.ndarray, target_size: tuple[int, int] | None = (512, 512)) -> np.ndarray:
+    """Resize an image while preserving aspect ratio as much as practical.
+
+    If target_size is None, the original image is returned unchanged.
+    """
     height, width = image.shape[:2]
     if target_size is None:
         return image

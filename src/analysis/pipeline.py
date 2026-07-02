@@ -17,26 +17,31 @@ class MedicalImageAnalyzer:
         self.log_file = log_file
         self.logger = setup_logger("medical_imaging_toolkit", log_file=log_file)
 
+    @staticmethod
+    def _get_repository_root() -> Path:
+        """Return the repository root path for storing analysis outputs."""
+        return Path(__file__).resolve().parents[2]
+
     def analyze(self, image_path: str | Path) -> Dict[str, Any]:
         """Load, preprocess, analyze, and visualize an image."""
         image, resolved_path = load_image(image_path)
         processed = preprocess_for_analysis(image, enhance=True)
         analysis = analyze_image_quality(processed)
 
-        repo_root = Path(__file__).resolve().parents[2]
-        output_dir = repo_root / "analysis_output"
+        image_path_obj = Path(resolved_path)
+        output_dir = self._get_repository_root() / "analysis_output"
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        plot_path = output_dir / f"{Path(resolved_path).stem}_comparison.png"
-        histogram_path = output_dir / f"{Path(resolved_path).stem}_histogram.png"
+        plot_path = output_dir / f"{image_path_obj.stem}_comparison.png"
+        histogram_path = output_dir / f"{image_path_obj.stem}_histogram.png"
         save_comparison_plot(image, processed, plot_path, title="Medical Image Before/After")
         save_histogram_plot(analysis.get("histogram", {}), histogram_path, title="Color Histogram")
 
-        self.logger.info("Analyzed image %s", Path(resolved_path).name)
+        self.logger.info("Analyzed image %s", image_path_obj.name)
         return to_json_serializable(
             {
-                "image_path": resolved_path,
-                "image_name": Path(resolved_path).name,
+                "image_path": str(image_path_obj),
+                "image_name": image_path_obj.name,
                 "image_resolution": {
                     "width": int(image.shape[1]),
                     "height": int(image.shape[0]),

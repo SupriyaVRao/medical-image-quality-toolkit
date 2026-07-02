@@ -5,7 +5,7 @@
 [![NumPy](https://img.shields.io/badge/NumPy-2.x-orange.svg)](https://numpy.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Medical Imaging AI Toolkit provides a modular validation layer for healthcare AI engineering teams. It evaluates image quality before inference, surfaces potential preprocessing needs, and produces structured output for integration with validation or deployment workflows.
+Medical Imaging AI Toolkit is a modular Python toolkit for healthcare AI engineering teams. It evaluates the quality of medical images before inference, highlights preprocessing needs, and generates structured outputs for validation workflows.
 
 ## Problem Statement
 
@@ -18,7 +18,7 @@ Reliable healthcare AI depends on high-quality input data. Assessing image quali
 - reduce false positives and false negatives
 - prevent downstream model degradation
 - enable early preprocessing decisions
-- improve clinical trust and reproducibility
+- improve reproducibility and operational confidence
 
 ## Features
 
@@ -95,7 +95,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-Analyze a single image:
+Analyze a single image from the sample dataset:
 
 ```bash
 python main.py sample_data/chest_xray.jpg
@@ -112,6 +112,7 @@ python main.py sample_data/chest_xray.jpg --output-json report.json
 ```bash
 python main.py sample_data/chest_xray.jpg
 python main.py sample_data/brain_ct.jpg --output-json analysis_report.json
+python main.py sample_data/fetal_ultrasound.jpg
 ```
 
 ## Example Output
@@ -164,37 +165,15 @@ The AI Readiness Score is a heuristic summary of image quality generated from th
 - contrast estimation from grayscale standard deviation
 - sharpness approximation from Laplacian magnitude
 
-The score is expressed as a percentage and categorized into readiness levels such as Excellent, Good, Fair, or Poor.
+The score is expressed as a percentage and categorized as Excellent, Good, Fair, or Poor.
 
 ## Workflow
 
-Input Medical Image
-↓
-Quality Assessment
-↓
-Image Enhancement
-↓
-AI Readiness Score
-↓
-Visualization & Report
-
-## Project Screenshots
-
-### Chest X-ray Analysis
-
-![Chest X-ray](assets/screenshots/chest_xray_result.png)
-
-### Brain CT Analysis
-
-![Brain CT](assets/screenshots/brain_ct_result.png)
-
-### Fetal Ultrasound Analysis
-
-![Fetal Ultrasound](assets/screenshots/fetal_ultrasound_result.png)
-
-### Terminal Output
-
-![Terminal](assets/screenshots/terminal_output.png)
+- Input medical image
+- Quality assessment
+- Image enhancement
+- AI readiness score
+- Visualization and report
 
 ## Technologies Used
 

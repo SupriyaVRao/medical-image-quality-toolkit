@@ -130,10 +130,7 @@ def main() -> None:
             output_path = Path(args.output_json)
             output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path.write_text(json.dumps(serializable_result, indent=2), encoding="utf-8")
-    except FileNotFoundError as err:
-        print(f"Error: {err}", file=sys.stderr)
-        raise SystemExit(1)
-    except ValueError as err:
+    except (FileNotFoundError, ValueError) as err:
         print(f"Error: {err}", file=sys.stderr)
         raise SystemExit(1)
     except OSError as err:

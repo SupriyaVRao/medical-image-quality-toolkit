@@ -7,6 +7,7 @@ import numpy as np
 
 
 def _safe_mean(values: np.ndarray) -> float:
+    """Return the mean of values, defaulting to 0.0 for empty arrays."""
     return float(np.mean(values)) if values.size else 0.0
 
 
